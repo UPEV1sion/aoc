@@ -10,15 +10,21 @@
         pkgs = import nixpkgs { inherit system; };
       in {
         devShell = pkgs.mkShell {
-          buildInputs = with pkgs; [
+          packages = with pkgs; [
+            fish
+          ];
+          nativeBuildInputs = with pkgs; [
             (haskellPackages.ghcWithPackages (p: [ 
               p.split 
               p.MissingH
               p.cryptonite
               p.vector
               p.regex-pcre
-            ])) 
+            ]))
           ];
+          shellHook = ''
+            fish
+          '';
         };
       }
     );
